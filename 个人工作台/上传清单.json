@@ -1,0 +1,140 @@
+{
+  "version": "0.1.0",
+  "archive": "个人工作台-v0.1.zip",
+  "archiveSha256": "ed2f0b9c1783ea6289e1893a4739a4a1bc70e2864c14cf2dd4ca473403fd1ed6",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "size": 46,
+      "sha256": "3181754a13453b6de5343743d7d0f11447e89d7ac3cb11b6115a48c3e1c3ee94"
+    },
+    {
+      "path": ".env.example",
+      "size": 252,
+      "sha256": "ef4dc972fa9e5dbf5e14f2f17550d299e48d31086a63cb87d607d47df0faeb72"
+    },
+    {
+      "path": ".gitignore",
+      "size": 75,
+      "sha256": "98ba725c5424878486c14a31baa9c4e9cdb9204551c516bf80f960025c826e7a"
+    },
+    {
+      "path": "开发记录.md",
+      "size": 1493,
+      "sha256": "041362790f9f45dc0700756d962ef8ef575ea4e72568748c79926e40693d258a"
+    },
+    {
+      "path": "compose.yaml",
+      "size": 1076,
+      "sha256": "b737709bdb324bf3c091c591d8826ebc8bc372f1195781eb9aba00810bbe896e"
+    },
+    {
+      "path": "Dockerfile",
+      "size": 328,
+      "sha256": "f15742b55ab8a7c1b8d7a32662968e47744b83444d7ef5c15e3addac0a5ba786"
+    },
+    {
+      "path": "package.json",
+      "size": 1236,
+      "sha256": "e3dab04c2ace01cdbdf46c293c2b8123afbed755cf3a81bf1f1ee10264969e9a"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "size": 109696,
+      "sha256": "04897d663f99dcf54d355e94c48167cca5317687c551c03ecac24fd6a936cf0d"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "size": 65,
+      "sha256": "21417825f8ee4ea58653e65ffb9149afd6c2c1d3cf197eb09e9a275c20200250"
+    },
+    {
+      "path": "PRD-肠道菌群检测报告PDF转HTML.md",
+      "size": 12602,
+      "sha256": "89e9200f8f4b9be508ff2aaba4a76a0a72cda299b9b292717337e5eed6f509cd"
+    },
+    {
+      "path": "PRD-个人工作台.md",
+      "size": 20138,
+      "sha256": "5f73fc8d00e071a4d1c48578e2590d57baf3a3fcad65235dd6ab6b7d28372a8e"
+    },
+    {
+      "path": "README.md",
+      "size": 3349,
+      "sha256": "613427242805ccd2356fb848e876b4cb61036bbc423280125729399385d49d0b"
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 352,
+      "sha256": "9fbde3d448649c7742c980a57cbad96f370949fc5f6c0d83357846f1db6d2749"
+    },
+    {
+      "path": "apps/api/src/app.ts",
+      "size": 8901,
+      "sha256": "96f47abaae6a9e484b5fddf4452c94aa46bbb5cc4f41ce09a4b634ea5311603a"
+    },
+    {
+      "path": "apps/api/src/db.ts",
+      "size": 1159,
+      "sha256": "ed2435280f2ece877f4ebff7432f1379639cf313fdfab9fd95018a6d718fdf75"
+    },
+    {
+      "path": "apps/api/src/index.ts",
+      "size": 267,
+      "sha256": "de8d7373d9c3642aecb6f857481d6928ed85229490cbd4b0c0476f1495d771a3"
+    },
+    {
+      "path": "apps/web/index.html",
+      "size": 320,
+      "sha256": "95b339e92d49ecb50d7e69d6e1d196b3cba2bcbd9be1821a119212a7200420d0"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "size": 267,
+      "sha256": "f3e7bf17b787f7f88748c1840c60cc34c7e2514c899904caf0d15041a584fd38"
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "size": 23417,
+      "sha256": "23ee8495366bd1c93e863117171faaf11adc949089d2d1fc92003109fc49010e"
+    },
+    {
+      "path": "apps/web/src/style.css",
+      "size": 15497,
+      "sha256": "7e24aef021ff17b1d42747e09bca963c9ef115ccee3d0837d8de9de0ef22f634"
+    },
+    {
+      "path": "migrations/001_initial.sql",
+      "size": 1165,
+      "sha256": "b836210653990bd2bd16e00be93c61aad09f59a5f702aaf33285aee41fb4d4e0"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "size": 1140,
+      "sha256": "481071b126d3d3be89ffa792b94c7f352fb61663d590b5c5ecc520517d1d4e36"
+    },
+    {
+      "path": "scripts/package.ps1",
+      "size": 1919,
+      "sha256": "fb576f2568fc61ada79bf03567e49ea6377156bb8e0cacb139abdb07c4359422"
+    },
+    {
+      "path": "scripts/smoke.ts",
+      "size": 4314,
+      "sha256": "977886777e495df685725b73fd679f47b026fd2b4282bb4729cd2ba01e9e3b95"
+    },
+    {
+      "path": "tests/api.test.ts",
+      "size": 2826,
+      "sha256": "ef4038809dfbba12a4f09bd2871e518a53ee88e2c046e075660d019b4ee46fbe"
+    }
+  ],
+  "excluded": [
+    "node_modules",
+    "dist",
+    "data",
+    ".env",
+    "test-results",
+    "artifacts"
+  ]
+}
