@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Xshell 远程连接与鸿蒙 ClashBox 安装指南</title>
+<style>
+  @page { size: A4; margin: 13mm 15mm 12mm; }
+  * { box-sizing: border-box; }
+  :root { --ink:#152636; --muted:#465e70; --rule:#cedde6; --wash:#eff6f8; --accent:#08756d; --navy:#102c42; }
+  body { margin:0; color:var(--ink); font: 10.8pt/1.44 "Noto Sans CJK SC",sans-serif; }
+  .sheet { min-height:264mm; break-after:page; position:relative; display:flex; flex-direction:column; }
+  .sheet:last-child { break-after:auto; }
+  header { padding:4.5mm 0 3.3mm; border-top:2.4mm solid var(--accent); }
+  .section { color:var(--accent); font-size:10pt; font-weight:700; letter-spacing:.07em; }
+  h1,h2,h3,p,figure { margin:0; }
+  h1 { font-size:25pt; letter-spacing:-.03em; line-height:1.27; margin:2mm 0; }
+  h2 { font-size:21pt; letter-spacing:-.02em; line-height:1.3; margin:1.6mm 0; }
+  h3 { font-size:12.6pt; margin:3.5mm 0 1.3mm; color:var(--navy); }
+  p { margin:1.6mm 0; }
+  .lead { font-size:12pt; color:var(--muted); margin-bottom:2mm; }
+  .note { background:var(--wash); padding:2.7mm 3.5mm; border-left:1mm solid var(--accent); margin:2.5mm 0; }
+  .warn { background:#fff5e7; border-color:#9d6109; }
+  table { width:100%; border-collapse:collapse; margin:2mm 0; font-size:10pt; }
+  th,td { text-align:left; vertical-align:top; padding:2.2mm 2.6mm; border-bottom:1px solid var(--rule); }
+  th { background:var(--navy); color:white; font-weight:600; }
+  tbody tr:nth-child(even) { background:#f3f7fa; }
+  .tight td,.tight th { padding:1.45mm 2mm; }
+  ol,ul { margin:1.5mm 0; padding-left:6mm; }
+  li { margin:1.5mm 0; padding-left:.4mm; }
+  code,pre { font-family:"Noto Sans Mono CJK SC","DejaVu Sans Mono",monospace; font-size:9pt; }
+  code { background:#eef3f6; color:#184459; padding:0 .7mm; overflow-wrap:anywhere; }
+  pre { margin:2mm 0; background:#ecf3f7; padding:2.7mm 3.5mm; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; }
+  a { color:#075d83; text-decoration:underline; text-underline-offset:.13em; }
+  .refs { font-size:9pt; color:var(--muted); line-height:1.55; margin-top:2.5mm; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:5mm; align-items:start; }
+  .grid.wide-left { grid-template-columns:1.25fr .75fr; }
+  figure { margin:2.7mm 0; break-inside:avoid; }
+  figure img { display:block; width:100%; height:auto; border:1px solid var(--rule); }
+  figcaption { color:var(--muted); font-size:8.8pt; line-height:1.48; margin-top:1.1mm; }
+  .route { display:grid; grid-template-columns:1fr 9mm 1fr 9mm 1fr; align-items:center; margin:2.2mm 0; }
+  .route div { background:var(--wash); padding:2.8mm; border:1px solid var(--rule); text-align:center; border-radius:1.7mm; font-size:9.5pt; }
+  .route strong { display:block; color:var(--navy); font-size:11.2pt; }
+  .route span { text-align:center; color:var(--accent); font-size:16pt; }
+  footer { margin-top:auto; border-top:1px solid var(--rule); display:flex; justify-content:space-between; padding-top:2mm; color:var(--muted); font-size:8.4pt; }
+  .small { font-size:9.9pt; }
+  .img-session { width:100%; max-height:66mm; object-fit:contain; object-position:left; }
+  .img-release { width:100%; max-height:64mm; object-fit:contain; object-position:left; }
+  .img-tap { max-height:33mm; object-fit:contain; object-position:left; }
+  .source-check td:first-child { width:33mm; }
+  @media screen {
+    body{background:#edf2f6}
+    .sheet{max-width:210mm;margin:7mm auto;background:white;padding:13mm 15mm 12mm}
+  }
+</style>
+</head>
+<body>
+<section class="sheet">
+<header><p class="section">Xshell · 远程连接</p><h1>Xshell 远程连接与<br>鸿蒙 ClashBox 安装指南</h1><p class="lead">从登录服务器、打开私有网页，到安装和排查 HarmonyOS NEXT 上的 ClashBox。</p></header>
+<h3>Xshell 可以做什么</h3>
+<p>Xshell 是 Windows 上的终端客户端。通过 SSH 连接后，你可以在服务器里运行命令、查看应用日志、管理服务，也可以用 SSH 隧道访问服务器上的私有网页。网页仍在电脑浏览器中打开。需要图形化传文件时，可以使用 Xftp，或使用支持 SFTP 的客户端。</p>
+<h3>建立第一个 SSH 会话</h3>
+<table class="tight">
+<thead><tr><th>填写项</th><th>填什么</th><th>例子</th></tr></thead>
+<tbody>
+<tr><td>协议 / Protocol</td><td>选择 SSH</td><td><code>SSH</code></td></tr>
+<tr><td>主机 / Host</td><td>服务器的公网 IP、可达的内网 IP，或 SSH 域名</td><td><code>203.0.113.10</code></td></tr>
+<tr><td>端口 / Port</td><td>管理员给的 SSH 端口，常见值是 22</td><td><code>22</code> 或 <code>2222</code></td></tr>
+<tr><td>身份验证 / Authentication</td><td>远程账号，以及服务器接受的密码或私钥</td><td><code>ubuntu</code> + 私钥</td></tr>
+</tbody>
+</table>
+<div class="grid wide-left"><ol>
+<li>从 NetSarang 下载 Xshell。打开后点 <strong>文件 → 新建</strong>，在「连接」中填写表格里的项目。<code>203.0.113.10</code> 是文档示例，请换成你的服务器地址。</li>
+<li>在「用户身份验证」填远程用户名，按服务器配置选 <strong>Password</strong> 或 <strong>Public Key</strong>。使用密钥时，服务器预先登记<strong>公钥</strong>，Xshell 选择你电脑本地的<strong>私钥</strong>。</li>
+<li>保存，双击连接。首次连接核对主机公钥指纹，再保存信任。指纹与管理员提供的记录不一致，先确认服务器是否重装或换过密钥。</li>
+<li>终端出现提示符后，运行 <code>whoami</code> 和 <code>hostname</code>，确认账号和机器。</li>
+</ol>
+<figure>
+<img class="img-session" src="images/xshell-auth.png" alt="Xshell 8 官方手册的用户身份验证对话框">
+<figcaption>官方界面截图 · Xshell 8 手册第 12 页的 SSH 身份验证对话框。截图中显示的是产品手册的示例主机。</figcaption>
+</figure></div>
+<p class="refs"><a href="https://www.netsarang.com/en/xshell-download/">NetSarang 下载</a> · <a href="https://cdn.netsarang.net/docs/Xshell8_manual.pdf#page=12">Xshell 8 官方手册 §4</a> · <a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/">Ubuntu OpenSSH 文档</a></p>
+<footer><span>Xshell · 连接与验证</span><span>1 / 6</span></footer>
+</section>
+
+<section class="sheet">
+<header><p class="section">Xshell · 网页端口</p><h2>SSH 端口、网页端口和本地入口</h2></header>
+<p>一台服务器可以同时监听多个端口。「服务器端口」要看对方指的是哪个服务。例如，SSH 服务监听 <code>22</code>，前端应用监听 <code>3001</code>，而 Nginx 可以在公网 <code>443</code> 提供 HTTPS，并把请求转给 <code>3001</code>。这三个值可以同时存在。</p>
+<table class="tight">
+<thead><tr><th>端口</th><th>用途</th><th>在哪里填</th></tr></thead>
+<tbody>
+<tr><td>SSH <code>22</code></td><td>终端登录与隧道本身</td><td>Xshell 会话的「端口」</td></tr>
+<tr><td>应用 <code>3001</code></td><td>网页进程在远程服务器上监听的端口</td><td>隧道「目标端口」，或反向代理的上游</td></tr>
+<tr><td>公网 <code>443</code> / 本地 <code>18080</code></td><td>公开 HTTPS 入口 / 你电脑上的隧道入口</td><td>浏览器地址栏，按实际访问方式选择</td></tr>
+</tbody>
+</table>
+<h3>网页已经发布到公网</h3>
+<p>有域名和 HTTPS 时，直接打开 <code>https://你的域名</code>。如果管理员明确开放了应用端口，也可按其给出的协议与端口访问，例如 <code>http://服务器地址:3001</code>。通过公网直连还需应用监听相应网卡，并允许云安全组及系统防火墙入站。</p>
+<h3>网页只在远程服务器本机开放</h3>
+<p>先在 Xshell 终端试 <code>curl -I http://127.0.0.1:3001/</code>。确认服务能响应后，进入会话属性的 <strong>连接 → SSH → 隧道 → 添加</strong>，选择 <strong>Local / 本地转发</strong>。</p>
+<div class="route">
+  <div><strong>你的浏览器</strong><code>127.0.0.1:18080</code></div><span>→</span>
+  <div><strong>SSH 连接</strong><code>服务器:22</code></div><span>→</span>
+  <div><strong>远程网页</strong><code>127.0.0.1:3001</code></div>
+</div>
+<p>来源主机 <code>127.0.0.1</code>，侦听端口 <code>18080</code>。目标主机 <code>127.0.0.1</code>，目标端口 <code>3001</code>。保存并连接或重连，保持会话在线。在<strong>你电脑</strong>的浏览器打开 <code>http://127.0.0.1:18080/</code>。来源和目标的两个 <code>127.0.0.1</code> 分别指你电脑与 SSH 服务器。</p>
+<pre>ssh -N -L 127.0.0.1:18080:127.0.0.1:3001 -p 22 ubuntu@203.0.113.10</pre>
+<figure><img src="images/ssh-test.png" alt="OpenSSH 本地实验的真实命令输出，登录成功并经隧道返回 HTTP 200">
+<figcaption>实测截图 · 隔离实验把 SSH 设为 2222，网页监听 3001，本地访问 18080 返回 HTTP 200。截图仅摘录关键命令与输出，省略了实验密钥参数。Xshell 的菜单路径来自官方手册，实测使用 OpenSSH。</figcaption></figure>
+<p class="refs"><a href="https://cdn.netsarang.net/docs/Xshell8_manual.pdf#page=40">Xshell 8 手册 §9.1</a> · <a href="https://man.openbsd.org/ssh#L">OpenSSH 的 -L 参数</a></p>
+<footer><span>Xshell · 网页访问与隧道</span><span>2 / 6</span></footer>
+</section>
+
+<section class="sheet">
+<header><p class="section">鸿蒙 ClashBox · 下载与安装</p><h2>先确认系统，再选安装路径</h2></header>
+<p>本指南对应 <code>xiaobaigroup/ClashBox</code>。项目面向 <strong>HarmonyOS NEXT 原生鸿蒙</strong>，使用 Mihomo 内核。先在「设置 → 关于本机」核对系统、设备和版本；旧版仍兼容 Android 的鸿蒙环境应按该设备支持的应用格式选择客户端。</p>
+<ol>
+<li><strong>应用市场能找到时。</strong>在当前设备的 AppGallery 搜索 ClashBox，核对发布者和项目来源后，通过市场安装或更新。上游维护者在 Issue 中提到市场版 2.1.0，实际可见性取决于账号、地区、机型与当时的上架状态。</li>
+<li><strong>需要侧载时。</strong>从主仓库 GitHub Releases 下载官方发布的 <code>ClashBox_LTS_V1_unsigned.hap</code>。本次看到的最新 GitHub Release 是 <strong>1.7.4</strong>，与应用市场的版本线分开。安装包约 103 MiB，包信息显示最低 API 17、目标 API 20。能否运行仍要看机型和系统。</li>
+</ol>
+<figure><img class="img-release" src="images/release.png" alt="GitHub 官方 Release 1.7.4 资产区，展示未签名 HAP 与 SHA-256">
+<figcaption>发布页证据 · ClashBox 1.7.4 的资产及摘要，来源为项目主仓库。文件名带 <code>unsigned</code>，下载完成后需要为目标设备签名。</figcaption></figure>
+<h3>下载后校验 SHA-256</h3>
+<p class="small">在下载目录运行对应命令。校验值应与 GitHub Release 资产摘要一致。</p>
+<pre>Windows PowerShell
+Get-FileHash .\ClashBox_LTS_V1_unsigned.hap -Algorithm SHA256
+
+macOS
+shasum -a 256 ./ClashBox_LTS_V1_unsigned.hap</pre>
+<div class="note small"><strong>本次下载与核验一致</strong><br><code>9977a4b9e40c96e2fcb7831340f43829a25f95c5aa5ffe7addb811992cfdfd0e</code></div>
+<p>安装前先导出旧版配置，或在本地安全保存原始 YAML、订阅地址和必要设置。安装程序提示签名冲突或必须卸载时，先停下来确认备份。</p>
+<p class="refs"><a href="https://github.com/xiaobaigroup/ClashBox">ClashBox 项目说明</a> · <a href="https://github.com/xiaobaigroup/ClashBox/releases/tag/1.7.4">官方 1.7.4 Release</a> · <a href="https://api.github.com/repos/xiaobaigroup/ClashBox/releases/tags/1.7.4">资产摘要原始数据</a> · <a href="https://github.com/xiaobaigroup/ClashBox/issues/166">市场版维护者回复</a></p>
+<footer><span>ClashBox · 下载与校验</span><span>3 / 6</span></footer>
+</section>
+
+<section class="sheet">
+<header><p class="section">鸿蒙 ClashBox · 签名与导入</p><h2>侧载、导入配置、验证生效</h2></header>
+<h3>侧载 1.7.4 HAP</h3>
+<ol>
+<li>电脑从 <strong>Auto-Installer 原项目 Releases</strong> 下载对应平台的「小白调试助手」。上游查到的最新发布为 3.1.0，有 Windows 和 macOS 安装包。Windows 如提示缺少 Java，按项目说明安装其依赖。</li>
+<li>手机在「设置 → 关于本机」连续点击软件版本启用开发者模式，在设置中搜索「开发者选项」或「USB 调试」。解锁手机，用支持数据传输的线接电脑，确认手机上的调试授权。工具须能识别你的设备。已有华为 SDK 时可用 <code>hdc list targets</code> 核对。</li>
+<li>在助手中连接设备，按工具版本提示登录自己的华为账号，选择下载的 HAP，按 <strong>签名并安装</strong> 的流程操作。签名用于当前允许的设备。只接受可信工具自己弹出的正常登录流程，勿转交账号验证码、证书或设备标识。</li>
+<li>出现安装成功后，从手机桌面打开 ClashBox。若工具不能生成签名，先排查账号、设备授权与工具版本；仍失败则走应用市场，或参考下文的 DevEco 调试签名路径。</li>
+</ol>
+<div class="note small"><strong>DevEco 备选</strong>　DevEco Testing 面向应用测试分发，直接提交这个未签名包未必可用。公开的 Mate X7 / HarmonyOS 6 实录在 DevEco Studio 建了同 Bundle Name 的本地辅助工程，生成设备绑定的调试签名，构建时签入原 HAP，再验签并用 HDC 安装。该流程依赖工具版本，属于社区实证；不要在应用市场认领上游包名。</div>
+<h3>首次运行与配置</h3>
+<div class="grid wide-left">
+<div>
+<ol>
+<li>打开 <strong>配置</strong>，点 <strong>＋</strong>。选 URL 导入 Clash / Mihomo 格式订阅，或从本地选 <code>.yaml</code> / <code>.yml</code> 文件。订阅地址通常含密钥。</li>
+<li>导入后点选新配置。确认它有选中标记，再到 <strong>代理</strong> 确认策略组和节点已加载。常规先用<strong>规则模式</strong>。</li>
+<li>回到主界面启动，按系统弹窗授权 VPN。打开一个你有权限访问的测试网站，并在 <strong>更多 → 日志</strong> 或连接页看是否按预期命中。关闭 ClashBox 后再测一次，可区分直连和代理。</li>
+</ol>
+</div>
+<figure>
+<img class="img-tap" src="images/clash-config.png" alt="公开 ClashBox 真机截图，裁切显示配置页底栏与加号">
+<figcaption>真机公开截图 · 配置页底部的「＋」入口。来自 Issue #187，裁切去除状态栏及配置内容；界面随版本变化。</figcaption>
+</figure>
+</div>
+<p class="refs"><a href="https://github.com/likuai2010/auto-installer/releases/tag/3.1.0">小白调试助手 3.1.0</a> · <a href="https://developer.huawei.com/consumer/cn/deveco-testing/">华为 DevEco Testing</a> · <a href="https://github.com/XFX-939/harmonyos-clashbox-guide">Mate X7 签名实录</a> · <a href="https://github.com/xiaobaigroup/ClashBox/issues/187">配置界面截图来源</a></p>
+<footer><span>ClashBox · 侧载与配置</span><span>4 / 6</span></footer>
+</section>
+
+<section class="sheet">
+<header><p class="section">鸿蒙 ClashBox · 常见故障</p><h2>先定位失败发生在哪一步</h2></header>
+<table class="tight">
+<thead><tr><th style="width:32%">现象</th><th>处理办法</th></tr></thead>
+<tbody>
+<tr><td>手机无法识别、<code>hdc list targets</code> 为空</td><td>换支持数据传输的 USB 线和端口，解锁手机，重新开启 USB 调试并允许授权。若以前点了拒绝，可撤销旧调试授权后重插。先让 HDC 识别，再处理安装。</td></tr>
+<tr><td><code>9568320 no signature file</code>；签名或覆盖失败</td><td>确认提交的是<strong>签名后的</strong> HAP，调试 Profile 包含当前设备且未过期。覆盖前先备份。证书到期后重新签名并验签。旧 README 写实名认证后 180 天，较新的 Mate X7 实录观察到一年；以你实际证书和 Profile 的有效期为准。</td></tr>
+<tr><td>订阅拉取超时、401/403，或导入后一直选中「无配置直连」</td><td>从配置提供方重新获取 Clash / Mihomo 链接，检查订阅有效性、网络及系统时间；若提供方允许导出，改用本地 YAML 以区分下载问题与解析问题。若对应版本有「无配置直连模式」，关闭后重新选择配置。不要把带 token 的 URL 发到公开 Issue。</td></tr>
+<tr><td><code>rules[0] ... format invalid</code>，代理列表为空</td><td>先查自己的规则是否按 Mihomo 格式用英文逗号分隔。若报错规则 <code>DOMAIN ipinfo.io PROXY</code> 在原 YAML 中根本不存在，Issue #183 在 1.7.4 上仍有复现。可检查是否有可用的应用市场更新；维护者在相似 Issue #166 提到 2.1.0 修复。更新后用同一配置重测。</td></tr>
+<tr><td>全节点 Timeout、VPN 授权失败</td><td>先查看应用是否已获得 VPN 权限、有没有另一个 VPN 占用，再检查配置是否已选中。用同一配置在已知可用设备对照，切一次 Wi-Fi / 移动网络，并看日志。Issue #178 在特定 HarmonyOS 7 与 1.7.4 组合上仍有报告。</td></tr>
+<tr><td>锁屏或切后台后断流，图标还在</td><td>停止后重启 VPN，先验证前台网络是否恢复。版本提供「内核前台模式」和「模拟后台 / 画中画」时可测试它们；同时退出普通空间或隐私空间中的另一实例。若仍周期性断流，记录设备、系统、ClashBox 和内核版本以及脱敏日志。</td></tr>
+</tbody>
+</table>
+<figure><img src="images/clash-error.png" style="width:82mm;max-width:100%" alt="ClashBox 在配置页显示 rules[0] DOMAIN ipinfo.io PROXY 格式错误">
+<figcaption>真机公开截图 · 1.7.4 报错原文，来自 Issue #183，仅裁切错误提示区域。报告中该规则不在用户导入的 YAML 内。</figcaption></figure>
+<p class="refs"><a href="https://github.com/XFX-939/harmonyos-clashbox-guide/blob/main/docs/troubleshooting.md">签名与 HDC 排障实录</a> · <a href="https://wiki.metacubex.one/config/rules/">Mihomo 规则格式</a> · <a href="https://github.com/xiaobaigroup/ClashBox/issues/183">#183</a> · <a href="https://github.com/xiaobaigroup/ClashBox/issues/187">#187</a> · <a href="https://github.com/xiaobaigroup/ClashBox/issues/166">#166</a> · <a href="https://github.com/xiaobaigroup/ClashBox/issues/178">#178</a> · <a href="https://github.com/xiaobaigroup/ClashBox/issues/158">#158</a> · <a href="https://github.com/xiaobaigroup/ClashBox/releases/tag/1.4.7">后台运行发布说明</a></p>
+<footer><span>ClashBox · 故障定位</span><span>5 / 6</span></footer>
+</section>
+
+<section class="sheet">
+<header><p class="section">验证与执行记录</p><h2>对照检查与证据范围</h2></header>
+<h3>Xshell 常见报错</h3>
+<table class="tight">
+<thead><tr><th style="width:33%">你的现象</th><th>优先检查</th></tr></thead>
+<tbody>
+<tr><td>连接超时 / <code>Timed out</code></td><td>从你的 Windows 电脑执行 <code>Test-NetConnection -ComputerName 203.0.113.10 -Port 22</code>，换成实值；检查地址、SSH 端口、VPN 或跳板、云安全组、防火墙。</td></tr>
+<tr><td><code>Connection refused</code></td><td>核对目标端口有没有服务监听，或是否被主动拒绝。有控制台权限时运行 <code>ss -ltn</code>。常见原因是 SSH 改了端口，或 sshd 没有运行。</td></tr>
+<tr><td><code>Permission denied</code></td><td>TCP 和 SSH 已经接通，重点核对远程用户名、认证方式、私钥对应公钥，以及服务端允许的登录策略。</td></tr>
+<tr><td>登录成功，网页仍打不开</td><td>先在服务器上用 <code>curl -I</code> 测应用端口。若服务器本地通，核对 Xshell 转发规则与本地端口占用，并保持会话在线。转发报 <code>administratively prohibited</code> 时，由管理员核对 <code>AllowTcpForwarding</code> / <code>PermitOpen</code>。网页经 HTTPS 或绑定域名时，按部署要求使用对应主机名和证书。</td></tr>
+</tbody>
+</table>
+<h3>决策依据与执行步骤</h3>
+<ol>
+<li><strong>把登录和网页访问拆开核对。</strong>用 NetSarang 手册定位会话字段和 Local Forwarding，再对照 OpenSSH 文档及实际返回。这样能判断问题发生在 SSH 登录、远程网页服务，还是转发规则。</li>
+<li><strong>把发布渠道和安装状态拆开核对。</strong>核对 ClashBox 仓库、Release API、安装工具和维护者回复。随后下载官方 HAP，计算 SHA-256，读取 <code>module.json</code> 核对版本、API 和包名，再采用市场安装或设备签名两条路径。</li>
+<li><strong>把故障建议对应到证据。</strong>用主仓库 Issue 核对系统版本、报错原文和回复，并对公开真机截图作裁切。仍在报告中的问题保留复测条件，避免把某个版本的个例当成通用修复。</li>
+</ol>
+<table class="tight source-check">
+<thead><tr><th>核验项</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>SSH 登录与转发</td><td>隔离环境中，SSH 登录报告账号 <code>agent</code>；通过本地转发访问 18080，服务返回 HTTP 200。本次未登录你的服务器，Xshell 界面来自官方手册。</td></tr>
+<tr><td>ClashBox 安装包</td><td>核对文件摘要与 GitHub 资产一致，包内版本为 1.7.4。本次无鸿蒙真机，签名与安装步骤依据上游说明和公开设备实录，截图均注明出处。</td></tr>
+<tr><td>使用时的判断标准</td><td>Xshell 登录后能确认远程主机，并通过正确入口看到目标网页。ClashBox 能选中配置、加载节点、获得 VPN 授权，且新连接按规则命中并写入日志。</td></tr>
+</tbody>
+</table>
+<footer><span>执行记录 · 公开资料核查与隔离实验</span><span>6 / 6</span></footer>
+</section>
+</body>
+</html>
